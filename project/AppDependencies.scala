@@ -5,7 +5,7 @@ object AppDependencies {
   lazy val jsoupVersion      = "1.22.1"
   lazy val scalaCheckVersion = "1.19.0"
   lazy val bootstrapVersion  = "10.9.0"
-  lazy val playFrontendVersion = "13.17.0"
+  lazy val playFrontendVersion = "13.18.0"
 
   val commonDomainVersion = "1.4.0"
   val tpdDomainVersion    = "1.6.0"
@@ -33,7 +33,7 @@ object AppDependencies {
   lazy val testDependencies: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"            %% "bootstrap-test-play-30"                    % bootstrapVersion,
     "org.jsoup"               % "jsoup"                                     % jsoupVersion,
-    "uk.gov.hmrc"            %% "ui-test-runner"                            % "0.54.0",
+    "uk.gov.hmrc"            %% "ui-test-runner"                            % "0.58.0",
     "org.scalacheck"         %% "scalacheck"                                % scalaCheckVersion,
     "uk.gov.hmrc"            %% "api-platform-common-domain-fixtures"       % commonDomainVersion,
     "uk.gov.hmrc"            %% "api-platform-tpd-domain-fixtures"          % tpdDomainVersion,
