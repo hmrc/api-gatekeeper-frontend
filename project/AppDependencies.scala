@@ -4,8 +4,8 @@ object AppDependencies {
 
   lazy val jsoupVersion      = "1.22.1"
   lazy val scalaCheckVersion = "1.19.0"
-  lazy val bootstrapVersion  = "10.9.0"
-  lazy val playFrontendVersion = "13.18.0"
+  lazy val bootstrapVersion  = "10.10.0"
+  lazy val playFrontendVersion = "13.19.0"
 
   val commonDomainVersion = "1.4.0"
   val tpdDomainVersion    = "1.6.0"
