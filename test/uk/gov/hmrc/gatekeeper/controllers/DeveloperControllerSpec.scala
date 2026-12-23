@@ -185,8 +185,8 @@ class DeveloperControllerSpec extends ControllerBaseSpec with WithCSRFAddToken w
         status(result) shouldBe FORBIDDEN
       }
 
-      "allow a super user to access the page" in new Setup {
-        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.SUPERUSER)
+      "allow an advanced user to access the page" in new Setup {
+        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.ADVANCEDUSER)
         DeveloperServiceMock.FetchDeveloper.handles(developer)
         DeveloperServiceMock.PartitionDeveloperApps.returnsFor(developer = developer, result = (List.empty, developer.applications))
         val result = addToken(developersController.deleteDeveloperPage(developerId))(aSuperUserLoggedInRequest)
@@ -203,8 +203,8 @@ class DeveloperControllerSpec extends ControllerBaseSpec with WithCSRFAddToken w
         status(result) shouldBe FORBIDDEN
       }
 
-      "allow a super user to access the page" in new Setup {
-        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.SUPERUSER)
+      "allow an advanced user to access the page" in new Setup {
+        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.ADVANCEDUSER)
         DeveloperServiceMock.DeleteDeveloper.returnsFor(developer, DeveloperDeleteSuccessResult)
         val result = developersController.deleteDeveloperAction(developerId)(aSuperUserLoggedInRequest)
         status(result) shouldBe OK
@@ -212,7 +212,7 @@ class DeveloperControllerSpec extends ControllerBaseSpec with WithCSRFAddToken w
       }
 
       "return an internal server error when the delete fails" in new Setup {
-        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.SUPERUSER)
+        StrideAuthorisationServiceMock.Auth.succeeds(GatekeeperRoles.ADVANCEDUSER)
         DeveloperServiceMock.DeleteDeveloper.returnsFor(developer, DeveloperDeleteFailureResult)
         val result = developersController.deleteDeveloperAction(developerId)(aSuperUserLoggedInRequest)
         status(result) shouldBe INTERNAL_SERVER_ERROR
