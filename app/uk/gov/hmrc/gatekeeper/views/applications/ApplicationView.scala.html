@@ -441,12 +441,12 @@
         Application protected from being deleted
       </dt>
       <dd class="govuk-summary-list__value" data-application-protected-from-deletion>
-        @{if (application.details.deleteRestriction.deleteRestrictionType == DeleteRestriction.DoNotDelete) "Yes" else "No"}
+        @{if (application.details.deleteRestriction.deleteRestrictionType == DeleteRestrictionType.DoNotDelete) "Yes" else "No"}
       </dd>
       @if(request.role.isAdvancedUser && !application.state.isDeleted) {
         <dd class="govuk-summary-list__actions">
           <a id="manage-application-protected-from-deletion" class="govuk-link" href="@{routes.ApplicationController.manageDeleteRestriction(applicationId.simpleApp)}">
-            Manage<span class="govuk-visually-hidden"> application protected from being deleted/span>
+            Manage<span class="govuk-visually-hidden"> application protected from being deleted</span>
           </a>
         </dd>
       }
